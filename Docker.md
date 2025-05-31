@@ -63,9 +63,34 @@ This is where you can run your Docker commands in a quick and compact fashion. P
 
 ![image](https://github.com/user-attachments/assets/2629170c-92b6-49af-b984-70b340ebefa6)
 
-Go ahead and enable it. Should look like this.
+Go ahead and enable it. Should look like this. This is where you'll be running your Docker-related commands. How about I tell you about a few?
+All of these are sampled from the Docker Cheatsheet you can find at [https://docs.docker.com/get-started/docker_cheatsheet.pdf](https://docs.docker.com/get-started/docker_cheatsheet.pdf), but I'll get the important ones for you.
 
+To get started, you need an image, so here's some commands to manage those.
 
+`docker build -t <image_name> .` lets you build a Docker image using a Dockerfile in the same folder you're in, and gives it the name you specified.
+
+`docker rmi <image_name>` lets you remove an image with the given name, if you don't need it anymore. To remove all images you aren't using, you can run `docker image prune`.
+
+When you have an image, you can run it in a container! Here's some instructions for those.
+
+`docker run --name <container_name> <image_name>` is the most basic instruction for getting a container up and running. The container name is typically optional, as Docker can generate a name for you, but I recommend naming them for future management.
+
+There are, of course, some options here too. The `-p` flag allows you to expose ports (requiring you to give it a host port and a container post), and the `-d` flag lets you run a container in the background, in case you don't need it open right away.
+
+Here's an example of a container being ran, exposing port 8080 on your own computer and connecting it to port 3000 in the container, in the background, using the name "spring-onion", and using image "celery":
+
+`docker run -d -p 8080:3000 spring-onion celery`
+
+Exciting! And that's not even all of it!
+
+When you have some containers up and running and you want to check them via the terminal, that's possible too! Just run `docker ps` to get all the active and running containers, and you can add the `--all` flag to get running and stopped containers!
+
+You can start a stopped container with `docker start <container_name>` (you can also use the container-id, which i believe you get via running docker ps), and you can stop a running container with `docker stop <container_name>`! (yes, container-id works here too!)
+
+And when you get enough of a container, you can run `docker rm <container_name>` to remove it!
+
+I believe that's all the important ones. But if you've been an attentive reader, you might've noticed a weird word near the start: "Dockerfile". What's all that about? Good news! That's the next thing we're gonna talk about!
 
 # So, what's a Dockerfile?
 
