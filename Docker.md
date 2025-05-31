@@ -73,33 +73,7 @@ That's not referring to a person who really, really likes Docker! (That would be
 
 The Dockerfile is a file containing instructions to run for when you decide to compile your code into a Docker image (images are used to run containers). Have you ever worked with a .bat file? It's similar to that - you're passing on instructions that will be used in the Terminal (though for Dockerfiles it'll run in the Docker terminal, not your usual shell, so the instructions require a slightly different language and syntax).
 
-Here's a look at a Dockerfile, this one having been provided by Docker in the "How do I run a container?" learning center tutorial:
-
-` # Start your image with a node base image
-FROM node:18-alpine
-
- # The /app directory should act as the main application directory
-WORKDIR /app
-
- # Copy the app package and package-lock.json file
-COPY package*.json ./
-
- # Copy local directories to the current local directory of our docker image (/app)
-COPY ./src ./src
-COPY ./public ./public
-
- # Install node packages, install serve, build the app, and remove dependencies at the end
-RUN npm install \
-    && npm install -g serve \
-    && npm run build \
-    && rm -fr node_modules
-
-EXPOSE 3000
-
- # Start the app using serve command
-CMD [ "serve", "-s", "build" ]`
-
-That's a handful, isn't it? Let's break it down a little further - the comments provided by the original author (thanks, Cody Rigney!) are already quite helpful, but we can look deeper.
+Here's a look at a Dockerfile, this one having been provided by Docker in the "How do I run a container?" learning center tutorial, handily broken down into bite-sized pieces for you:
 
 `FROM node:18-alpine`
 This container will be based off a version of node.js, a Javascript-based platform for server-side and networking applications. This sets up the backend for us.
