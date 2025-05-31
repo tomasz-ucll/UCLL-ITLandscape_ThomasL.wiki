@@ -130,3 +130,57 @@ Expose gate 3000, allowing us to actually access our folder by typing "localhost
 We've finally done all the pre-amble! Finally, we tell the terminal to serve the app with the -s flag and build the app one last time. With this, we've finally got the app up and running!
 
 A lot of work sure goes into running a silly little test app, huh?
+
+Alright, one more thing to talk about and I'll let you go for the day. Let's talk about a handy little add-on called Docker Compose!
+
+# So, what's Docker Compose?
+
+A container is a pretty handy thing to have. But it's just one section. When you write a program, you're typically jumping between forms, classes, objects, and whathaveyou. In the event you need to manage things throughout multiple containers, it can be a chore to manage all of them.
+
+Docker Compose simplifies this by allowing you to manage multiple containers via just one .yaml file, taking a good deal of the workload off your back every time you want to make adjustments and send the data around. This streamlines collaboration, lets you make the program even more adaptable, and a bunch of other fancy benefits that would likely be more interesting to big teams as opposed to a singular simpleton like myself. But I promise it's cool!
+
+I'm gonna do my best to explain a Compose file using material I'm reading from [https://docs.docker.com/compose/gettingstarted/](https://docs.docker.com/compose/gettingstarted/), so for an extended explanation, feel free to read up from there. I'm gonna try to explain it to you simple-stupid style.
+
+Here's a sample for you:
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:5000"
+  redis:
+    image: "redis:alpine"
+
+Some of this might look familiar, if you've been an attentive reader!
+
+Under web: you can find build: and ports: ... Don't they kind of look like the console commands we've seen earlier?
+build: points to where the Compose file will be able to find the corresponding Dockerfile for when the time comes to build the image and container!
+And ports: tell the Compose file what ports to open in order to map them to the container's ports!
+redis: is just providing an image on the Docker hub for Redis, a data platform for caching, vector search, and NoSQL databases. (This would make more sense if you knew what app the example was building!)
+
+Here's an upgrade to the previous example:
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:5000"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /code
+  redis:
+    image: "redis:alpine"
+
+All we've done here is add develop: watch: with a few variables, which is actually a really handy addition to make. If you're familiar with Live Server or perhaps nodemon on NPM, this is a similar concept!
+
+What it does here is:
+watch: (when a file is changed)
+action: sync (update the image/container to use this new code)
+path: . (when anything changes within this folder)
+target: /code (put it in the "code" subdirectory)
+
+Isn't that lovely?
+
+Anyways, that'll be all. See you next time! I'm very tired already!
