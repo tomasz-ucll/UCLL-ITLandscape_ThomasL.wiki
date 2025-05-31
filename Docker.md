@@ -48,3 +48,86 @@ Do this survey, or skip it, depending on how you're feeling.
 ![image](https://github.com/user-attachments/assets/fbdc3be3-f513-4a28-9dad-a2c18e195c1c)
 
 Welcome to Docker! We'll go over what else you can do here in the next chapter.
+
+# So, what do I do now that I have Docker?
+
+### I will give you a disclaimer: the Docker learning center you'll find in the Docker Desktop app is a way better source of information than me, but I'll still tell you a bit about what you can do because I'm ~~legally obliged to~~ here to support you.
+
+Check in the bottom right. If you see "Update", you should do that first and foremost, just to be up-to-date. After that, look a little to the left from there.
+
+Open the Terminal.
+
+![image](https://github.com/user-attachments/assets/b555d0a6-0761-4570-9bbd-22839dc4ec83)
+
+This is where you can run your Docker commands in a quick and compact fashion. Plus, it makes you feel cooler compared to using the UI!
+
+![image](https://github.com/user-attachments/assets/2629170c-92b6-49af-b984-70b340ebefa6)
+
+Go ahead and enable it. Should look like this.
+
+
+
+# So, what's a Dockerfile?
+
+That's not referring to a person who really, really likes Docker! (That would be pronounced differently.)
+
+The Dockerfile is a file containing instructions to run for when you decide to compile your code into a Docker image (images are used to run containers). Have you ever worked with a .bat file? It's similar to that - you're passing on instructions that will be used in the Terminal (though for Dockerfiles it'll run in the Docker terminal, not your usual shell, so the instructions require a slightly different language and syntax).
+
+Here's a look at a Dockerfile, this one having been provided by Docker in the "How do I run a container?" learning center tutorial:
+
+`# Start your image with a node base image
+FROM node:18-alpine
+
+# The /app directory should act as the main application directory
+WORKDIR /app
+
+# Copy the app package and package-lock.json file
+COPY package*.json ./
+
+# Copy local directories to the current local directory of our docker image (/app)
+COPY ./src ./src
+COPY ./public ./public
+
+# Install node packages, install serve, build the app, and remove dependencies at the end
+RUN npm install \
+    && npm install -g serve \
+    && npm run build \
+    && rm -fr node_modules
+
+EXPOSE 3000
+
+# Start the app using serve command
+CMD [ "serve", "-s", "build" ]`
+
+That's a handful, isn't it? Let's break it down a little further - the comments provided by the original author (thanks, Cody Rigney!) are already quite helpful, but we can look deeper.
+
+`FROM node:18-alpine`
+This container will be based off a version of node.js, a Javascript-based platform for server-side and networking applications. This sets up the backend for us.
+
+`WORKDIR /app`
+The equivalent of "mkdir app" and "cd app" in succession, this states we wish to run everything into the directory "app" inside of the folder we're running this file from. "app" will hold most of the code we're running.
+
+`COPY package*.json ./`
+We're copying all the files containing "package" in their name and the .json format into "app" from the node base image we declared earlier. This will include a list of dependencies we'll need later.
+
+`COPY ./src ./src
+COPY ./public ./public`
+This copies over more code we'll need to run the program from the node base image.
+
+`RUN npm install \
+    && npm install -g serve \
+    && npm run build \
+    && rm -fr node_modules`
+This calls Node Package Manager to:
+1. install all necessary dependencies for the app
+2. install "serve", which will be necessary to run the app and make it properly visible on our localhost
+3. build the app, converting all the code we've just written into beautiful binary that our computer knows how to interpret
+4. remove the entire node-modules directory by force, since it tends to be an extremely large folder with all the dependencies we just needed
+
+`EXPOSE 3000`
+Expose gate 3000, allowing us to actually access our folder by typing "localhost:3000" into a browser of our choice.
+
+`CMD [ "serve", "-s", "build" ]`
+We've finally done all the pre-amble! Finally, we tell the terminal to serve the app with the -s flag and build the app one last time. With this, we've finally got the app up and running!
+
+A lot of work sure goes into running a silly little test app, huh?
