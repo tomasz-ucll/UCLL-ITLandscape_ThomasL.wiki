@@ -75,20 +75,20 @@ The Dockerfile is a file containing instructions to run for when you decide to c
 
 Here's a look at a Dockerfile, this one having been provided by Docker in the "How do I run a container?" learning center tutorial:
 
-`# Start your image with a node base image
+`\# Start your image with a node base image
 FROM node:18-alpine
 
-# The /app directory should act as the main application directory
+\# The /app directory should act as the main application directory
 WORKDIR /app
 
-# Copy the app package and package-lock.json file
+\# Copy the app package and package-lock.json file
 COPY package*.json ./
 
-# Copy local directories to the current local directory of our docker image (/app)
+\# Copy local directories to the current local directory of our docker image (/app)
 COPY ./src ./src
 COPY ./public ./public
 
-# Install node packages, install serve, build the app, and remove dependencies at the end
+\# Install node packages, install serve, build the app, and remove dependencies at the end
 RUN npm install \
     && npm install -g serve \
     && npm run build \
@@ -96,7 +96,7 @@ RUN npm install \
 
 EXPOSE 3000
 
-# Start the app using serve command
+\# Start the app using serve command
 CMD [ "serve", "-s", "build" ]`
 
 That's a handful, isn't it? Let's break it down a little further - the comments provided by the original author (thanks, Cody Rigney!) are already quite helpful, but we can look deeper.
