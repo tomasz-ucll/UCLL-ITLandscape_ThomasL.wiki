@@ -59,7 +59,7 @@ Once your code looks nice, hit Enter. If this is your first time building the Dr
 For me, I already had done it once before, so it just spits out a hexadecimal number (the container's ID) and leaves me be.
 
 So if you're seeing a new container called some-drupal, congratulations, you've made it! All you'll have to do is head to localhost://8080 on a browser of your choice and you're largely good to go. If not, and you're getting some kind of error, let the experts know at one of these helpful locations:
-[the Docker Community's Slack (chatroom)](https://dockr.ly/comm-slack)
-[Server Fault](https://serverfault.com/help/on-topic)
-[the Unix/Linux section of stackexchange](https://unix.stackexchange.com/help/on-topic)
-[or just the normal vanilla stackexchange](https://stackoverflow.com/help/on-topic)
+* [the Docker Community's Slack (chatroom)](https://dockr.ly/comm-slack)
+* [Server Fault](https://serverfault.com/help/on-topic)
+* [the Unix/Linux section of stackexchange](https://unix.stackexchange.com/help/on-topic)
+* [or just the normal vanilla stackexchange](https://stackoverflow.com/help/on-topic)
