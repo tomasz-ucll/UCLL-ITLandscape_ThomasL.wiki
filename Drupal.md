@@ -63,3 +63,9 @@ So if you're seeing a new container called some-drupal, congratulations, you've 
 * [Server Fault](https://serverfault.com/help/on-topic)
 * [the Unix/Linux section of stackexchange](https://unix.stackexchange.com/help/on-topic)
 * [or just the normal vanilla stackexchange](https://stackoverflow.com/help/on-topic)
+
+# So, uh, can I see what you made with Drupal?
+
+![image](https://github.com/user-attachments/assets/49427396-7da7-4753-b2e4-eba6d39cb42a)
+
+## no :(
